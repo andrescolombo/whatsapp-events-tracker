@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Events Tracker</title>
+  <style>
+    body {
+      width: 400px;
+      min-height: 500px;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 10px;
+      border-radius: 8px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 20px;
+      font-weight: bold;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .controls {
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-primary {
+      background: rgba(255, 255, 255, 0.9);
+      color: #25D366;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: white;
+    }
+
+    .events-container {
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 0 10px;
+    }
+
+    .event-item {
+      background: rgba(255, 255, 255, 0.1);
+      margin: 8px 0;
+      padding: 12px;
+      border-radius: 8px;
+      backdrop-filter: blur(5px);
+      border-left: 4px solid;
+    }
+
+    .event-item.reuniones { border-left-color: #FF6B6B; }
+    .event-item.cumpleanos { border-left-color: #4ECDC4; }
+    .event-item.citas { border-left-color: #45B7D1; }
+    .event-item.eventos { border-left-color: #96CEB4; }
+    .event-item.viajes { border-left-color: #FFEAA7; }
+    .event-item.trabajo { border-left-color: #DDA0DD; }
+    .event-item.personal { border-left-color: #98D8C8; }
+
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .event-type {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .event-confidence {
+      font-size: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+
+    .event-text {
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+
+    .event-meta {
+      font-size: 11px;
+      opacity: 0.7;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .event-date {
+      font-weight: 600;
+    }
+
+    .no-events {
+      text-align: center;
+      padding: 40px 20px;
+      opacity: 0.8;
+    }
+
+    .no-events-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      padding: 10px;
+      gap: 5px;
+    }
+
+    .filter-tab {
+      flex: 1;
+      padding: 6px;
+      border: none;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      cursor: pointer;
+      font-size: 11px;
+      transition: background 0.3s;
+    }
+
+    .filter-tab.active {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .filter-tab:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+      opacity: 0.8;
+    }
+
+    .spinner {
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top: 2px solid white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📅 WhatsApp Events Tracker</h1>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number" id="totalEvents">0</span>
+      <span class="stat-label">Eventos</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="todayEvents">0</span>
+      <span class="stat-label">Hoy</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="weekEvents">0</span>
+      <span class="stat-label">Esta semana</span>
+    </div>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all">Todos</button>
+    <button class="filter-tab" data-filter="reuniones">Reuniones</button>
+    <button class="filter-tab" data-filter="cumpleanos">Cumpleaños</button>
+    <button class="filter-tab" data-filter="citas">Citas</button>
+    <button class="filter-tab" data-filter="eventos">Eventos</button>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="refreshBtn">🔄 Actualizar</button>
+    <button class="btn" id="scanAllBtn">📖 Escanear Todo</button>
+    <button class="btn btn-primary" id="exportBtn">📤 Exportar</button>
+    <button class="btn" id="clearBtn">🗑️ Limpiar</button>
+  </div>
+
+  <div class="events-container" id="eventsContainer">
+    <div class="loading">
+      <div class="spinner"></div>
+      <div>Cargando eventos...</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

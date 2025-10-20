@@ -1,0 +1,44 @@
+# Reglas para WhatsApp Events Tracker
+
+## Contexto del Proyecto
+Este es un proyecto de extensión de Chrome/Edge para WhatsApp Web que detecta eventos automáticamente en conversaciones.
+
+## Estructura del Proyecto
+- `content.js` - Script principal que se ejecuta en WhatsApp Web
+- `background.js` - Service Worker para notificaciones y almacenamiento
+- `popup.js` - Interfaz de usuario de la extensión
+- `manifest.json` - Configuración de la extensión (Manifest V3)
+- `config.js` - Configuración centralizada
+- `utils.js` - Funciones utilitarias
+
+## Tecnologías Utilizadas
+- Chrome Extension API (Manifest V3)
+- DOM Manipulation y MutationObserver
+- Regular Expressions para detección de patrones
+- Chrome Storage API
+- Chrome Notifications API
+
+## Patrones de Código
+- Usar `console.log` con emojis para debugging
+- Manejo robusto de errores con try-catch
+- Validación de datos antes de procesar
+- Configuración centralizada en `config.js`
+
+## Convenciones
+- Variables en camelCase
+- Funciones descriptivas con comentarios
+- Logging detallado para debugging
+- Configuración por defecto en constructores
+
+## Objetivos del Proyecto
+- Detectar eventos en mensajes de WhatsApp
+- Notificar al usuario sobre eventos encontrados
+- Almacenar eventos para consulta posterior
+- Proporcionar métricas de rendimiento
+- Ser robusto ante cambios en WhatsApp Web
+
+## Consideraciones Especiales
+- WhatsApp Web cambia frecuentemente sus selectores CSS
+- Necesita múltiples estrategias de detección
+- Debe ser eficiente para no afectar el rendimiento
+- Debe manejar errores graciosamente

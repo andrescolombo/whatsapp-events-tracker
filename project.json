@@ -1,0 +1,35 @@
+{
+  "name": "whatsapp-events-tracker",
+  "version": "2.0.0",
+  "description": "Chrome extension that automatically detects events in WhatsApp Web conversations",
+  "type": "chrome-extension",
+  "technologies": [
+    "Chrome Extension API",
+    "Manifest V3",
+    "JavaScript ES6+",
+    "DOM Manipulation",
+    "Regular Expressions",
+    "Chrome Storage API",
+    "Chrome Notifications API"
+  ],
+  "mainFiles": [
+    "content.js",
+    "background.js", 
+    "popup.js",
+    "manifest.json",
+    "config.js"
+  ],
+  "features": [
+    "Event detection in WhatsApp Web",
+    "Multiple event types (meetings, birthdays, appointments, etc.)",
+    "Date and time extraction",
+    "Real-time notifications",
+    "Local storage",
+    "Performance metrics",
+    "Debug mode",
+    "Configurable patterns"
+  ],
+  "debugMode": true,
+  "confidenceThreshold": 0.2,
+  "maxEvents": 1000
+}
